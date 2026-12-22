@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Dungeon Level Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="src/editor.js"></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div>
+      <img src="assets/spacemaze.gif" alt="Space Maze" class="logo">
+      <span class="tag">LEVEL EDITOR</span>
+    </div>
+    <nav class="topbar-actions">
+      <a href="index.html" class="button">Back to game</a>
+    </nav>
+  </header>
+
+  <div class="editor">
+    <aside class="panel">
+      <h2>Tiles</h2>
+      <div id="palette" class="palette"></div>
+      <p class="hint">
+        Left-click or drag to paint. Right-click to erase.
+        Number keys pick tiles. <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>S</kbd> saves.
+      </p>
+      <p class="hint">
+        Keys open every door of their color. Open tiles on the map edge wrap to the opposite edge.
+      </p>
+    </aside>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <label>Name <input id="level-name" maxlength="40"></label>
+        <label>W <input id="level-width" type="number" min="5" max="60"></label>
+        <label>H <input id="level-height" type="number" min="5" max="40"></label>
+        <button id="resize">Resize</button>
+        <button id="border">Wall border</button>
+        <button id="clear" class="danger">Clear</button>
+      </div>
+      <div id="stage" class="stage">
+        <canvas id="editor-canvas"></canvas>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <aside class="panel">
+      <h2>Saved levels</h2>
+      <select id="saved-levels" size="10" aria-label="Saved levels"></select>
+      <div class="button-grid">
+        <button id="open">Open</button>
+        <button id="delete" class="danger">Delete</button>
+        <button id="new" class="wide">New level</button>
+        <button id="save" class="primary">Save</button>
+        <button id="play" class="primary">Save &amp; play</button>
+        <button id="export">Export</button>
+        <label class="button">Import<input id="import" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="hint">Levels are saved in this browser's localStorage.</p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
